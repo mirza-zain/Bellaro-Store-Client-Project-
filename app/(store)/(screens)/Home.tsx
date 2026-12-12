@@ -89,7 +89,7 @@ export default function HomePage() {
             <Truck className="w-4 h-4 text-black shrink-0" />
             <div>
               <p className="font-bold text-neutral-900 leading-tight">Cash on Delivery</p>
-              <p className="text-[10px] text-neutral-500">Nationwide delivery</p>
+              <p className="text-[10px] text-neutral-500">Inside Karachi only</p>
             </div>
           </div>
           <div className="flex items-center gap-2 text-neutral-700">
@@ -103,7 +103,7 @@ export default function HomePage() {
             <RotateCcw className="w-4 h-4 text-black shrink-0" />
             <div>
               <p className="font-bold text-neutral-900 leading-tight">Easy Exchanges</p>
-              <p className="text-[10px] text-neutral-500">Hassle-free size swaps</p>
+              <p className="text-[10px] text-neutral-500">24-hour exchange window</p>
             </div>
           </div>
           <div className="flex items-center gap-2 text-neutral-700">

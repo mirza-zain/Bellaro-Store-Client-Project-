@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useTransition, Suspense } from "react";
-import Image from "next/image";
+import SafeImage from "@/app/(store)/(component)/SafeImage";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
@@ -26,6 +26,10 @@ import {
 } from "lucide-react";
 import { trackOrderAction } from "@/app/lib/actions/orderTracking";
 import { Order, OrderItem } from "@/app/db/schema";
+import {
+  getOptimizedImageUrl,
+  PRODUCT_IMAGE_FALLBACK,
+} from "@/app/lib/utils/image";
 
 function TrackOrderContent() {
   const searchParams = useSearchParams();
@@ -233,7 +237,7 @@ function TrackOrderContent() {
                   <div>
                     <h4 className="font-bold text-sm">This order has been cancelled</h4>
                     <p className="text-xs mt-0.5 text-rose-700">
-                      If you have questions about payment refunds or order cancellation, please contact our support team with your order number.
+                      If you have questions about this cancellation, please contact our support team with your order number.
                     </p>
                   </div>
                 </div>
@@ -296,10 +300,14 @@ function TrackOrderContent() {
                       order.items.map((it: OrderItem, idx: number) => (
                         <div key={idx} className="py-3.5 flex items-center gap-4">
                           <div className="relative w-16 h-16 rounded-xl overflow-hidden bg-neutral-100 shrink-0 border border-neutral-200">
-                            <Image
-                              src={it.image || "/images/img1.jpg"}
+                            <SafeImage
+                              src={getOptimizedImageUrl(
+                                it.image || PRODUCT_IMAGE_FALLBACK,
+                                200
+                              )}
                               alt={it.name}
                               fill
+                              sizes="64px"
                               className="object-cover"
                             />
                           </div>
@@ -345,7 +353,9 @@ function TrackOrderContent() {
                         {order.city}{order.country ? `, ${order.country}` : ", Pakistan"}
                       </p>
                       {order.phone && <p className="font-mono text-neutral-500 mt-1">Phone: {order.phone}</p>}
-                      <p className="text-neutral-500">Email: {order.customerEmail}</p>
+                      {order.customerEmail && !order.customerEmail.endsWith("@guest.bellaro.pk") && (
+                        <p className="text-neutral-500">Email: {order.customerEmail}</p>
+                      )}
                     </div>
                   </div>
 

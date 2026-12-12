@@ -7,6 +7,7 @@ import { ArrowLeft, Check, ShieldCheck, Truck, RotateCcw } from "lucide-react";
 import { getProductById } from "@/app/lib/actions/store";
 import ProductPurchaseActions from "./(components)/ProductPurchaseActions";
 import ProductImageGallery from "./(components)/ProductImageGallery";
+import { PRODUCT_IMAGE_FALLBACK } from "@/app/lib/utils/image";
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -193,7 +194,10 @@ export default async function ProductDetailPage({ params }: Props) {
     notFound();
   }
 
-  const inStock = Number(product.stock) > 0;
+  const hasVariants = Array.isArray((product as any).variants) && (product as any).variants.length > 0;
+  const inStock = hasVariants
+    ? (product as any).variants.some((v: any) => Number(v?.stock) > 0)
+    : Number(product.stock) > 0;
 
   let audienceBadge: string | null = null;
   if (product.category?.toLowerCase() === "footwear") {
@@ -220,7 +224,7 @@ export default async function ProductDetailPage({ params }: Props) {
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.name,
-    image: product.image ? [product.image] : [`${siteUrl}/images/img1.jpg`],
+    image: product.image ? [product.image] : [`${siteUrl}${PRODUCT_IMAGE_FALLBACK}`],
     description: product.description,
     sku: `BEL-${product.id}`,
     category: product.category,
@@ -270,7 +274,7 @@ export default async function ProductDetailPage({ params }: Props) {
               ? (product as any).images
               : product.image
               ? [product.image]
-              : ["/images/img1.jpg"]
+              : [PRODUCT_IMAGE_FALLBACK]
           }
           name={product.name}
         />
@@ -332,7 +336,7 @@ export default async function ProductDetailPage({ params }: Props) {
             category={product.category}
             price={Number(product.price)}
             stock={Number(product.stock)}
-            image={product.image || "/images/img1.jpg"}
+            image={product.image || PRODUCT_IMAGE_FALLBACK}
             variants={product.variants || []}
             colors={product.colors || []}
           />
@@ -345,7 +349,7 @@ export default async function ProductDetailPage({ params }: Props) {
             </div>
             <div className="flex items-center gap-2">
               <RotateCcw className="w-4 h-4 text-black shrink-0" />
-              <span>30-day easy returns</span>
+              <span>24-hour size exchanges</span>
             </div>
             <div className="flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-black shrink-0" />

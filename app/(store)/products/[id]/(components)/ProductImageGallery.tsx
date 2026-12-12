@@ -1,9 +1,12 @@
 'use client';
 
 import React, { useState, useEffect } from "react";
-import Image from "next/image";
+import SafeImage from "@/app/(store)/(component)/SafeImage";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { getOptimizedImageUrl } from "@/app/lib/utils/image";
+import {
+  getOptimizedImageUrl,
+  PRODUCT_IMAGE_FALLBACK,
+} from "@/app/lib/utils/image";
 
 interface ProductImageGalleryProps {
   images: string[];
@@ -15,7 +18,8 @@ export default function ProductImageGallery({ images, name }: ProductImageGaller
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
   const [aspectRatios, setAspectRatios] = useState<Record<string, number>>({});
 
-  const displayImages = images && images.length > 0 ? images.slice(0, 3) : ["/images/img1.jpg"];
+  const displayImages =
+    images && images.length > 0 ? images.slice(0, 3) : [PRODUCT_IMAGE_FALLBACK];
   const currentImage = displayImages[selectedIndex] || displayImages[0];
   const currentRatio = aspectRatios[currentImage] || null;
 
@@ -80,10 +84,11 @@ export default function ProductImageGallery({ images, name }: ProductImageGaller
       >
         {/* Subtle luminous ambient aura matching product colors (tiny low-res payload for blur) */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-20 blur-2xl">
-          <Image
-            src={getOptimizedImageUrl(currentImage, 100)}
+          <SafeImage
+            src={getOptimizedImageUrl(currentImage, 200)}
             alt=""
             fill
+            sizes="200px"
             className="object-cover scale-110"
             priority
           />
@@ -91,8 +96,8 @@ export default function ProductImageGallery({ images, name }: ProductImageGaller
 
         {/* Foreground full product image: zero cropping, crisp details */}
         <div className="relative w-full h-full z-10 flex items-center justify-center p-2 sm:p-3 pointer-events-none">
-          <Image
-            src={getOptimizedImageUrl(currentImage, 1000)}
+          <SafeImage
+            src={getOptimizedImageUrl(currentImage, 1600)}
             alt={`${name} - View ${selectedIndex + 1}`}
             fill
             sizes="(max-width: 768px) 100vw, 50vw"
@@ -163,10 +168,11 @@ export default function ProductImageGallery({ images, name }: ProductImageGaller
                     : "border-neutral-200 hover:border-neutral-400 opacity-60 hover:opacity-100"
                 }`}
               >
-                <Image
-                  src={getOptimizedImageUrl(imgUrl, 200)}
+                <SafeImage
+                  src={getOptimizedImageUrl(imgUrl, 300)}
                   alt={`${name} thumbnail ${index + 1}`}
                   fill
+                  sizes="80px"
                   className="object-contain p-1 pointer-events-none"
                 />
               </button>

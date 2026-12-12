@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     template: "%s | Bellaro",
   },
   description:
-    "Explore Bellaro PK's handcrafted footwear and signature perfume collection. Luxury horsebit loafers, driving moccasins, designer cross-strap slides, cushioned flip-flops, and long-lasting luxury fragrances. Express delivery across Pakistan with Cash on Delivery.",
+    "Explore Bellaro PK's handcrafted footwear and signature perfume collection. Luxury horsebit loafers, driving moccasins, designer cross-strap slides, cushioned flip-flops, and long-lasting luxury fragrances. Express delivery across Pakistan with Cash on Delivery in Karachi.",
   applicationName: "Bellaro",
   alternates: {
     canonical: siteUrl,

@@ -12,13 +12,13 @@ export default function SupportBanner() {
     {
       id: 2,
       title: "Cash on Delivery",
-      subTitle: "Pay upon doorstep delivery",
+      subTitle: "Karachi deliveries only",
       icon: <Lock className="w-6 h-6 md:w-8 md:h-8" />,
     },
     {
       id: 3,
-      title: "Easy Size Exchanges",
-      subTitle: "Hassle-free shoe size swaps",
+      title: "24-Hour Size Exchanges",
+      subTitle: "Contact us within 24 hours",
       icon: <RotateCcw className="w-6 h-6 md:w-8 md:h-8" />,
     },
     {

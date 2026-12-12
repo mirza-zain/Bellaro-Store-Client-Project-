@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect } from "react";
-import Image from "next/image";
+import SafeImage from "./SafeImage";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -142,7 +142,7 @@ export default function CartDrawer() {
                 <div>
                   <h3 className="font-bold text-neutral-900 text-base">Your bag is empty</h3>
                   <p className="text-xs text-neutral-500 max-w-xs mx-auto mt-1">
-                    Explore our latest heavyweight hoodies, tees, and jewelry.
+                    Explore our handcrafted loafers, moccasins, slides and signature perfumes.
                   </p>
                 </div>
                 <button
@@ -164,7 +164,7 @@ export default function CartDrawer() {
                     onClick={closeDrawer}
                     className="relative w-18 h-18 rounded-xl overflow-hidden bg-neutral-100 border border-neutral-200/80 shrink-0 block"
                   >
-                    <Image
+                    <SafeImage
                       src={getOptimizedImageUrl(item.image, 150)}
                       alt={item.name}
                       fill
@@ -253,11 +253,14 @@ export default function CartDrawer() {
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span>Shipping</span>
+                  <span>Estimated delivery</span>
                   <span className="font-semibold text-neutral-900">
                     {isFreeShippingActive && shippingFee === 0 ? "FREE" : `PKR ${shippingFee.toLocaleString()}`}
                   </span>
                 </div>
+                <p className="text-[10px] text-neutral-400 leading-relaxed">
+                  Final fee confirmed at checkout by city.
+                </p>
                 <div className="pt-2 border-t border-neutral-200 flex justify-between text-base font-bold text-neutral-900">
                   <span>Total</span>
                   <span>PKR {total.toLocaleString()}</span>
@@ -285,7 +288,7 @@ export default function CartDrawer() {
 
               <div className="flex items-center justify-center gap-1.5 text-[11px] text-neutral-400">
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-                <span>Cash on Delivery in Karachi • 100% Secure Checkout</span>
+                <span>Cash on Delivery in Karachi • Bank Transfer nationwide</span>
               </div>
             </div>
           )}

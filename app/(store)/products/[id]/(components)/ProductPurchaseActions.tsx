@@ -50,8 +50,11 @@ export default function ProductPurchaseActions({
   const router = useRouter();
   const { addToCart } = useCart();
 
+  // Prefer the first size that is actually in stock so the page never looks
+  // sold out just because the first variant happens to be unavailable.
+  const firstAvailableVariant = variants.find((v) => Number(v.stock) > 0);
   const [selectedVariant, setSelectedVariant] = useState<string>(
-    variants.length > 0 ? variants[0].label : ""
+    firstAvailableVariant?.label || (variants.length > 0 ? variants[0].label : "")
   );
   const [selectedColor, setSelectedColor] = useState<string>(
     colors.length > 0 ? colors[0] : ""

@@ -2,6 +2,7 @@
 
 import React, { useState, useTransition } from "react";
 import Image from "next/image";
+import SafeImage from "@/app/(store)/(component)/SafeImage";
 import Link from "next/link";
 import {
   AlertCircle,
@@ -194,7 +195,10 @@ export default function CheckoutPage() {
     if (match && match.dialCode) {
       setCountryCode(match.dialCode);
     }
-    if (selectedCountry !== "Pakistan" && paymentMethod === "cod") {
+    // COD is only available within Karachi. All other destinations use bank transfer.
+    if (selectedCountry === "Pakistan") {
+      setPaymentMethod("cod");
+    } else if (paymentMethod === "cod") {
       setPaymentMethod("bank_transfer");
     }
   };
@@ -350,15 +354,13 @@ export default function CheckoutPage() {
       return;
     }
 
-    if (!trimmedEmail) {
-      setErrorMessage("Email Address is required to send your order confirmation and invoice.");
-      return;
-    }
-
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(trimmedEmail)) {
-      setErrorMessage("Please enter a valid email address (e.g. name@example.com).");
-      return;
+    // Email is optional. Many customers prefer a quick phone-only checkout.
+    if (trimmedEmail) {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(trimmedEmail)) {
+        setErrorMessage("Please enter a valid email address (e.g. name@example.com) or leave it blank.");
+        return;
+      }
     }
 
     if (!phoneDigits) {
@@ -414,7 +416,7 @@ export default function CheckoutPage() {
     startTransition(async () => {
       const res = await createOrderAction({
         customerName: fullName,
-        customerEmail: trimmedEmail,
+        customerEmail: trimmedEmail || undefined,
         phone: formattedPhone,
         address: trimmedAddress,
         city: effectiveCity,
@@ -546,8 +548,15 @@ export default function CheckoutPage() {
           </div>
 
           <p className="text-sm text-neutral-600 max-w-md mx-auto leading-relaxed">
-            Thank you, <span className="font-semibold text-neutral-900">{formData.firstName}</span>! We have sent confirmation details to{" "}
-            <span className="font-medium text-neutral-900">{formData.email}</span>.{" "}
+            Thank you, <span className="font-semibold text-neutral-900">{formData.firstName}</span>!{" "}
+            {formData.email ? (
+              <>
+                We have sent confirmation details to{" "}
+                <span className="font-medium text-neutral-900">{formData.email}</span>.{" "}
+              </>
+            ) : (
+              <>Your order is confirmed and our team will call you on your provided number to confirm delivery.{" "}</>
+            )}{" "}
             {paymentMethod === "bank_transfer" ? (
               <span className="text-emerald-700 font-medium block mt-1">
                 Your payment screenshot has been uploaded. Our admin team will verify it shortly and dispatch your package!
@@ -577,7 +586,7 @@ export default function CheckoutPage() {
   }
 
   return (
-    <div className="w-full max-w-7xl mx-auto px-5 md:px-12 py-10">
+    <div className="w-full max-w-7xl mx-auto px-5 md:px-12 py-10 pb-28 lg:pb-10">
       {/* Back button */}
       <div className="mb-6">
         <Link
@@ -604,7 +613,7 @@ export default function CheckoutPage() {
         </div>
       )}
 
-      <form onSubmit={handlePlaceOrder} className="grid grid-cols-1 lg:grid-cols-12 gap-10 mt-10">
+      <form id="checkout-form" onSubmit={handlePlaceOrder} className="grid grid-cols-1 lg:grid-cols-12 gap-10 mt-10">
         {/* Left Form: Shipping & Payment (7 cols) */}
         <div className="lg:col-span-7 space-y-8">
           {/* Section 1: Customer Contact */}
@@ -619,17 +628,16 @@ export default function CheckoutPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-xs font-semibold text-neutral-700 uppercase mb-1.5">
-                  Email Address <span className="text-rose-500 font-bold">*</span>
+                  Email Address <span className="text-neutral-400 font-medium normal-case">(optional)</span>
                 </label>
                 <input
                   type="email"
-                  required
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   placeholder="your.email@example.com"
                   className="w-full px-4 py-3 bg-neutral-50 border border-neutral-200 rounded-xl text-sm focus:outline-hidden focus:border-black focus:ring-1 focus:ring-black transition"
                 />
-                <p className="text-[11px] text-neutral-400 mt-1">Invoice and order tracking will be emailed here</p>
+                <p className="text-[11px] text-neutral-400 mt-1">Optional — we can confirm your order by phone / WhatsApp</p>
               </div>
 
               <div>
@@ -1185,7 +1193,7 @@ export default function CheckoutPage() {
               {items.map((item) => (
                 <div key={item.id} className="py-3 flex items-center gap-3">
                   <div className="relative w-14 h-14 rounded-xl overflow-hidden bg-neutral-100 shrink-0 border border-neutral-200">
-                    <Image src={getOptimizedImageUrl(item.image, 150)} alt={item.name} fill sizes="56px" className="object-cover" />
+                    <SafeImage src={getOptimizedImageUrl(item.image, 150)} alt={item.name} fill sizes="56px" className="object-cover" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-semibold text-neutral-900 truncate">{item.name}</p>
@@ -1304,9 +1312,43 @@ export default function CheckoutPage() {
               <ShieldCheck className="w-4 h-4 text-emerald-600" />
               <span>Encrypted & secure checkout</span>
             </div>
+
+            <p className="text-center text-[11px] leading-relaxed text-neutral-500">
+              By placing your order you agree to our{" "}
+              <Link href="/terms" className="font-semibold text-neutral-900 underline">
+                Terms &amp; Conditions
+              </Link>{" "}
+              and{" "}
+              <Link href="/privacy" className="font-semibold text-neutral-900 underline">
+                Privacy Policy
+              </Link>
+              . Damaged items must be reported within 24 hours of delivery. All sales are final;
+              no refunds are offered.
+            </p>
           </div>
         </div>
       </form>
+
+      {/* Sticky mobile place-order bar */}
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-neutral-200 bg-white/95 px-4 py-3 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] backdrop-blur-md lg:hidden">
+        <div className="mx-auto flex max-w-3xl items-center justify-between gap-3">
+          <div>
+            <p className="text-[10px] font-semibold uppercase tracking-wider text-neutral-500">
+              Total · {items.length} item{items.length === 1 ? "" : "s"}
+            </p>
+            <p className="text-base font-bold text-neutral-900">PKR {grandTotal.toLocaleString()}</p>
+          </div>
+          <button
+            type="submit"
+            form="checkout-form"
+            disabled={isPending}
+            className="inline-flex flex-1 max-w-[240px] items-center justify-center gap-2 rounded-xl bg-black px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-neutral-800 disabled:opacity-50"
+          >
+            <Lock className="h-4 w-4" />
+            <span>{isPending ? "Placing Order..." : "Place Order"}</span>
+          </button>
+        </div>
+      </div>
     </div>
   );
 }

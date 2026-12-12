@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useMemo, useEffect, useRef } from "react";
-import Image from "next/image";
+import SafeImage from "@/app/(store)/(component)/SafeImage";
 import Link from "next/link";
 import {
   Filter,
@@ -760,8 +760,11 @@ export default function ShopFilterView({
               } gap-6`}
             >
               {paginatedProducts.map((item, index) => {
-                const stockNum = Number(item.stock);
-                const isOutOfStock = stockNum <= 0;
+                const itemVariants = Array.isArray(item.variants) ? item.variants : [];
+                const isOutOfStock =
+                  itemVariants.length > 0
+                    ? !itemVariants.some((v) => Number(v.stock) > 0)
+                    : Number(item.stock) <= 0;
 
                 return (
                   <Link
@@ -773,8 +776,8 @@ export default function ShopFilterView({
                   >
                     {/* Thumbnail Image Container */}
                     <div className="relative w-full aspect-[4/5] overflow-hidden rounded-2xl bg-neutral-100 border border-neutral-200/60 shadow-xs">
-                      <Image
-                        src={getOptimizedImageUrl(item.image, 600)}
+                      <SafeImage
+                        src={getOptimizedImageUrl(item.image, 1200)}
                         alt={item.name}
                         fill
                         priority={index < 4}

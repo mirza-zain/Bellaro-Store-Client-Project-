@@ -51,8 +51,8 @@ export default function Footer() {
               <RotateCcw className="w-5 h-5 text-white" />
             </div>
             <div>
-              <h4 className="font-semibold text-sm">30-Day Easy Returns</h4>
-              <p className="text-xs text-neutral-400 mt-0.5">Hassle-free exchanges & returns</p>
+              <h4 className="font-semibold text-sm">24-Hour Size Exchanges</h4>
+              <p className="text-xs text-neutral-400 mt-0.5">Contact within 24 hours — exchange only</p>
             </div>
           </div>
 
@@ -160,7 +160,13 @@ export default function Footer() {
                 <Link href="/contact" className="hover:text-white transition">Shoe Sizing Guide</Link>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-white transition">Exchange & Returns</Link>
+                <Link href="/terms#damaged-items" className="hover:text-white transition">Replacement Policy</Link>
+              </li>
+              <li>
+                <Link href="/terms" className="hover:text-white transition">Terms &amp; Conditions</Link>
+              </li>
+              <li>
+                <Link href="/privacy" className="hover:text-white transition">Privacy Policy</Link>
               </li>
             </ul>
           </div>
@@ -206,15 +212,19 @@ export default function Footer() {
       {/* Bottom Legal & Payment Bar */}
       <div className="border-t border-neutral-800 py-6 px-6 md:px-12 text-xs text-neutral-400">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p>© 2026 Bellaro PK. All rights reserved.</p>
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 sm:gap-3">
+            <p>© 2026 Bellaro PK. All rights reserved.</p>
+            <span className="hidden sm:inline text-neutral-600">•</span>
+            <Link href="/terms" className="hover:text-white transition">Terms &amp; Conditions</Link>
+            <span className="text-neutral-600">•</span>
+            <Link href="/privacy" className="hover:text-white transition">Privacy Policy</Link>
+          </div>
           <div className="flex flex-wrap items-center justify-center sm:justify-end gap-2 sm:gap-3 text-neutral-300 font-medium">
-            <span>Cash on Delivery</span>
+            <span>Cash on Delivery (Karachi)</span>
             <span>•</span>
-            <span>Visa</span>
+            <span>Bank Transfer</span>
             <span>•</span>
-            <span>Mastercard</span>
-            <span>•</span>
-            <span>Bank Transfer / EasyPaisa</span>
+            <span>EasyPaisa / JazzCash</span>
           </div>
         </div>
       </div>

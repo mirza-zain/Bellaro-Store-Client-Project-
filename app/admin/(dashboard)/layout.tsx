@@ -10,7 +10,7 @@ import Navbar from "./(components)/Navbar";
 export const metadata: Metadata = {
   title: "Bellaro Admin",
   description: "Store Operations Console for Bellaro",
-  manifest: "/manifest.webmanifest",
+  manifest: "/admin/manifest.webmanifest",
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",

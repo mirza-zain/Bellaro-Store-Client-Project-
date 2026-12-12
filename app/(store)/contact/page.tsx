@@ -30,12 +30,22 @@ const faqs = [
   {
     question: "What payment methods do you accept?",
     answer:
-      "We accept Cash on Delivery (COD) for deliveries nationwide. We also accept direct Bank Transfer to our official bank merchant account (via EasyPaisa, JazzCash, SadaPay, NayaPay, or any 1Link bank) with instant order verification.",
+      "We accept Cash on Delivery (COD) for deliveries within Karachi. For other cities and international orders, we accept direct Bank Transfer to our official bank merchant account (via EasyPaisa, JazzCash, SadaPay, NayaPay, or any 1Link bank) with instant order verification.",
   },
   {
     question: "What is your shoe size exchange policy?",
     answer:
-      "We offer a 30-day hassle-free size exchange policy. If your loafers, driving moccasins, slides, or sandals do not fit perfectly, contact our team on WhatsApp or visit our store, and we will coordinate an exchange courier pickup right away.",
+      "We offer a 24-hour size exchange policy. If your loafers, driving moccasins, slides, or sandals do not fit, you must contact our team on WhatsApp or visit our store within 24 hours of delivery. Subject to stock availability and the item being unworn with its original packaging, we will coordinate an exchange. Requests made after 24 hours cannot be accepted. Size exchanges are exchange-only and do not create a right to a refund.",
+  },
+  {
+    question: "What should I do if my item arrives damaged?",
+    answer:
+      "Contact us on WhatsApp or phone (+92 339 4015589) within 24 hours of delivery and provide your order number plus clear photos or a short video of the damage. Once verified, we will arrange a replacement where stock is available. Claims made after 24 hours of delivery cannot be accepted.",
+  },
+  {
+    question: "Do you offer refunds?",
+    answer:
+      "No. All sales are final and Bellaro does not offer refunds after an order has been placed and paid for. Faulty or damaged items are handled through our 24-hour replacement policy, and size changes are handled through our 24-hour exchange policy. See our Terms & Conditions for full details.",
   },
   {
     question: "How do I choose the correct shoe size before ordering online?",

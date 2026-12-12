@@ -1,7 +1,7 @@
 'use client';
 
 import React from "react";
-import Image from "next/image";
+import SafeImage from "@/app/(store)/(component)/SafeImage";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Minus, Plus, ShoppingBag, Trash2, Truck } from "lucide-react";
 import { useCart } from "@/app/context/CartContext";
@@ -94,7 +94,7 @@ export default function CartPage() {
                     href={`/products/${item.productId}`}
                     className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden bg-neutral-100 shrink-0 border border-neutral-200 block"
                   >
-                    <Image
+                    <SafeImage
                       src={getOptimizedImageUrl(item.image, 200)}
                       alt={item.name}
                       fill
@@ -177,6 +177,9 @@ export default function CartPage() {
                 <span>Estimated Delivery</span>
                 <span>{isFreeShippingActive && shippingFee === 0 ? "FREE" : `PKR ${shippingFee.toLocaleString()}`}</span>
               </div>
+              <p className="text-[11px] text-neutral-400 leading-relaxed">
+                Exact delivery fee is confirmed at checkout based on your city.
+              </p>
               <div className="pt-3 border-t border-neutral-200 flex justify-between text-base font-bold text-neutral-900">
                 <span>Total</span>
                 <span>PKR {total.toLocaleString()}</span>
@@ -192,7 +195,7 @@ export default function CartPage() {
             </Link>
 
             <p className="text-xs text-neutral-400 text-center">
-              Cash on Delivery & Secure Online Card payments accepted.
+              Cash on Delivery in Karachi • Bank Transfer / EasyPaisa / JazzCash across Pakistan.
             </p>
           </div>
         </div>

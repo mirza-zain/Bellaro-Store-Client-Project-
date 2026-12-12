@@ -4,7 +4,7 @@ import HomePage from "./(screens)/Home";
 export const metadata: Metadata = {
   title: "Bellaro | Handcrafted Loafers, Moccasins, Slides & Signature Perfumes",
   description:
-    "Explore Bellaro PK's handcrafted footwear and signature perfume collection. Luxury horsebit loafers, driving moccasins, designer cross-strap slides, cushioned flip-flops, and long-lasting luxury fragrances. Express delivery across Pakistan with Cash on Delivery.",
+    "Explore Bellaro PK's handcrafted footwear and signature perfume collection. Luxury horsebit loafers, driving moccasins, designer cross-strap slides, cushioned flip-flops, and long-lasting luxury fragrances. Express delivery across Pakistan with Cash on Delivery in Karachi.",
   alternates: {
     canonical: "/",
   },

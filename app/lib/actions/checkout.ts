@@ -11,7 +11,7 @@ import crypto from "crypto";
 
 export type CreateOrderInput = {
   customerName: string;
-  customerEmail: string;
+  customerEmail?: string;
   phone: string;
   address: string;
   city: string;
@@ -102,8 +102,6 @@ export async function createOrderAction(input: CreateOrderInput): Promise<Create
     if (
       !input.customerName ||
       !input.customerName.trim() ||
-      !input.customerEmail ||
-      !input.customerEmail.trim() ||
       !input.phone ||
       !input.phone.trim() ||
       !input.address ||
@@ -111,18 +109,24 @@ export async function createOrderAction(input: CreateOrderInput): Promise<Create
       !input.city ||
       !input.city.trim()
     ) {
-      return { success: false, error: "Please fill out all required billing and shipping fields (Name, Email, Phone, Address, City)." };
+      return { success: false, error: "Please fill out all required billing and shipping fields (Name, Phone, Address, City)." };
     }
 
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(input.customerEmail.trim())) {
-      return { success: false, error: "Please enter a valid email address." };
+    const cleanEmail = input.customerEmail?.trim() || "";
+    if (cleanEmail) {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(cleanEmail)) {
+        return { success: false, error: "Please enter a valid email address or leave it blank." };
+      }
     }
 
     const phoneDigits = input.phone.replace(/\D/g, "");
     if (phoneDigits.length < 10 || phoneDigits.length > 15) {
       return { success: false, error: "Please enter a valid phone number (10 to 11 digits)." };
     }
+
+    // Email is optional for quick phone-first checkout; store a safe placeholder if omitted.
+    const resolvedEmail = cleanEmail || `${phoneDigits}@guest.bellaro.pk`;
 
     if (!input.items || !Array.isArray(input.items) || input.items.length === 0) {
       return { success: false, error: "Your shopping bag is empty. Please add products to complete checkout." };
@@ -182,7 +186,7 @@ export async function createOrderAction(input: CreateOrderInput): Promise<Create
       .values({
         orderCode,
         customerName: input.customerName,
-        customerEmail: input.customerEmail,
+        customerEmail: resolvedEmail,
         phone: input.phone,
         address: input.address,
         city: input.city,
