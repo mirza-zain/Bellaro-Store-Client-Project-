@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { ArrowRight, Mail, MapPin, Phone, ShieldCheck, Truck, RotateCcw } from "lucide-react";
+import { STORE_PHONE_DISPLAY, STORE_PHONE_E164 } from "@/app/lib/store-contact";
 
 export default function Footer() {
   const pathname = usePathname();
@@ -25,7 +26,7 @@ export default function Footer() {
       <footer className="w-full py-6 mt-8 text-center text-xs text-neutral-500 border-t border-neutral-200">
         <p className="flex items-center justify-center gap-1.5 font-medium text-neutral-700">
           <ShieldCheck className="w-4 h-4 text-emerald-600" />
-          <span>256-Bit Encrypted Secure Checkout • Helpline: +92 339 4015589</span>
+          <span>256-Bit Encrypted Secure Checkout • Helpline: {STORE_PHONE_DISPLAY}</span>
         </p>
         <p className="mt-1">© 2026 Bellaro PK. Step Into Style.</p>
       </footer>
@@ -191,8 +192,8 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-2">
                 <Phone className="w-4 h-4 text-emerald-400 shrink-0" />
-                <a href="tel:+923394015589" className="hover:text-white transition font-mono">
-                  +92 339 4015589
+                <a href={`tel:${STORE_PHONE_E164}`} className="hover:text-white transition font-mono">
+                  {STORE_PHONE_DISPLAY}
                 </a>
               </li>
               <li className="flex items-center gap-2">

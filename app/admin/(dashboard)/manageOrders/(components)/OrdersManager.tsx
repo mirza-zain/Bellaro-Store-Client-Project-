@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useTransition, useCallback } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import { STORE_PHONE_DISPLAY } from "@/app/lib/store-contact";
 import {
   AlertCircle,
   Ban,
@@ -349,7 +350,7 @@ export default function OrdersManager({ initialOrders }: OrdersManagerProps) {
                 <div>
                   <div class="brand-title">BELLARO</div>
                   <div class="brand-sub">Store Fulfillment & Official Tax Invoice</div>
-                  <div class="brand-sub">Helpline: +92 339 4015589 • Karachi, Pakistan</div>
+                  <div class="brand-sub">Helpline: ${STORE_PHONE_DISPLAY} • Karachi, Pakistan</div>
                 </div>
               </div>
               <div class="order-meta">
@@ -422,7 +423,7 @@ export default function OrdersManager({ initialOrders }: OrdersManagerProps) {
 
             <div class="footer-card">
               <p style="font-weight: 700; color: #111;">Thank you for shopping with Bellaro</p>
-              <p style="margin-top: 2px;">Karachi, Pakistan • Helpline: +92 339 4015589 • www.bellaro.pk</p>
+              <p style="margin-top: 2px;">Karachi, Pakistan • Helpline: ${STORE_PHONE_DISPLAY} • www.bellaro.pk</p>
               <p style="font-size: 10px; color: #9ca3af; margin-top: 4px;">This is a computer generated official invoice and packing slip.</p>
             </div>
           </div>

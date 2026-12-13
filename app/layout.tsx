@@ -3,6 +3,7 @@ import Script from "next/script";
 import "./globals.css";
 import { CartProvider } from "@/app/context/CartContext";
 import { Analytics } from "@vercel/analytics/next";
+import { STORE_PHONE_DIGITS, STORE_PHONE_E164 } from "@/app/lib/store-contact";
 
 export const viewport: Viewport = {
   themeColor: "#09090b",
@@ -145,11 +146,11 @@ export default function RootLayout({
         },
         sameAs: [
           "https://www.instagram.com/bellaro.pk/",
-          "https://wa.me/923394015589",
+          `https://wa.me/${STORE_PHONE_DIGITS}`,
         ],
         contactPoint: {
           "@type": "ContactPoint",
-          telephone: "+92-339-4015589",
+          telephone: STORE_PHONE_E164,
           contactType: "customer service",
           areaServed: "PK",
           availableLanguage: ["English", "Urdu"],
@@ -176,7 +177,7 @@ export default function RootLayout({
         name: "Bellaro Store",
         url: siteUrl,
         image: `${siteUrl}/images/og-image.png`,
-        telephone: "+92-339-4015589",
+        telephone: STORE_PHONE_E164,
         priceRange: "PKR 2,000 - PKR 10,000",
         currenciesAccepted: "PKR",
         paymentAccepted: "Cash on Delivery, Bank Transfer, EasyPaisa, JazzCash",

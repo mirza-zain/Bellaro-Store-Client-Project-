@@ -3,6 +3,7 @@
 import React, { useState, useTransition } from "react";
 import Image from "next/image";
 import SafeImage from "@/app/(store)/(component)/SafeImage";
+import { storeWhatsAppUrl } from "@/app/lib/store-contact";
 import Link from "next/link";
 import {
   AlertCircle,
@@ -16,6 +17,7 @@ import {
   CreditCard,
   FileText,
   Lock,
+  MessageCircle,
   Package,
   ShieldCheck,
   Smartphone,
@@ -580,6 +582,18 @@ export default function CheckoutPage() {
               Continue Shopping
             </Link>
           </div>
+
+          <a
+            href={storeWhatsAppUrl(
+              `Hello Bellaro, I just placed order ${trackingCode} (${formData.firstName} ${formData.lastName}). Please confirm it.`
+            )}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 underline underline-offset-4 hover:text-emerald-800"
+          >
+            <MessageCircle className="w-3.5 h-3.5" />
+            Send this order on WhatsApp
+          </a>
         </div>
       </div>
     );

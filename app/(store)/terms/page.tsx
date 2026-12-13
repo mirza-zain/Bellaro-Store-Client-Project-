@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, AlertTriangle, PackageCheck, RefreshCcw, Ruler, ShieldCheck } from "lucide-react";
+import { STORE_PHONE_DISPLAY, STORE_PHONE_E164 } from "@/app/lib/store-contact";
 
 export const metadata: Metadata = {
   title: "Terms & Conditions",
@@ -161,7 +162,7 @@ export default function TermsPage() {
               How to report a damaged item
             </p>
             <ol className="mt-2 list-decimal pl-5 space-y-1.5 text-xs sm:text-sm text-neutral-600">
-              <li>Contact us on WhatsApp or phone at <strong>+92 339 4015589</strong> within 24 hours of delivery.</li>
+              <li>Contact us on WhatsApp or phone at <strong>{STORE_PHONE_DISPLAY}</strong> within 24 hours of delivery.</li>
               <li>Provide your order number or tracking code (for example, BAZ-1234).</li>
               <li>Send clear photos or a short video showing the damage, the packaging, and the product.</li>
               <li>Keep the item, packaging, and all accessories until our team has reviewed the claim.</li>
@@ -235,8 +236,8 @@ export default function TermsPage() {
             <p>Phase 5, 4th Commercial Lane, Zamzama Commercial Area, DHA Phase 5, Karachi.</p>
             <p>
               WhatsApp / Phone:{" "}
-              <a href="tel:+923394015589" className="font-mono font-semibold text-neutral-900 hover:underline">
-                +92 339 4015589
+              <a href={`tel:${STORE_PHONE_E164}`} className="font-mono font-semibold text-neutral-900 hover:underline">
+                {STORE_PHONE_DISPLAY}
               </a>
             </p>
           </div>

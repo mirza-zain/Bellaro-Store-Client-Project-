@@ -3,6 +3,11 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import {
+  STORE_PHONE_DISPLAY,
+  STORE_PHONE_E164,
+  storeWhatsAppUrl,
+} from "@/app/lib/store-contact";
+import {
   ArrowLeft,
   ExternalLink,
   MapPin,
@@ -40,7 +45,7 @@ const faqs = [
   {
     question: "What should I do if my item arrives damaged?",
     answer:
-      "Contact us on WhatsApp or phone (+92 339 4015589) within 24 hours of delivery and provide your order number plus clear photos or a short video of the damage. Once verified, we will arrange a replacement where stock is available. Claims made after 24 hours of delivery cannot be accepted.",
+      `Contact us on WhatsApp or phone (${STORE_PHONE_DISPLAY}) within 24 hours of delivery and provide your order number plus clear photos or a short video of the damage. Once verified, we will arrange a replacement where stock is available. Claims made after 24 hours of delivery cannot be accepted.`,
   },
   {
     question: "Do you offer refunds?",
@@ -50,7 +55,7 @@ const faqs = [
   {
     question: "How do I choose the correct shoe size before ordering online?",
     answer:
-      "Our footwear follows standard EUR / UK sizing (sizes 39 to 45). If you have wider feet or are between sizes, reach out to us on WhatsApp (+92 339 4015589) or Instagram (@bellaro.pk) for personalized fit advice before placing your order.",
+      `Our footwear follows standard EUR / UK sizing (sizes 39 to 45). If you have wider feet or are between sizes, reach out to us on WhatsApp (${STORE_PHONE_DISPLAY}) or Instagram (@bellaro.pk) for personalized fit advice before placing your order.`,
   },
   {
     question: "Tell me about Bellaro's Signature Perfumes.",
@@ -98,7 +103,7 @@ export default function ContactPage() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 w-full max-w-full">
         {/* WhatsApp Direct */}
         <a
-          href="https://wa.me/923394015589?text=Hello%20Bellaro%2C%20I%20have%20an%20inquiry%20regarding%20an%20order"
+          href={storeWhatsAppUrl("Hello Bellaro, I have an inquiry regarding an order")}
           target="_blank"
           rel="noopener noreferrer"
           className="p-5 bg-emerald-50 rounded-2xl border border-emerald-200/80 flex flex-col justify-between gap-3 hover:border-emerald-400 transition group shadow-xs block"
@@ -115,7 +120,7 @@ export default function ContactPage() {
             <h3 className="font-bold text-base text-emerald-950">WhatsApp Support</h3>
             <p className="text-xs text-emerald-700 mt-0.5">Direct chat with our team</p>
             <p className="text-sm font-bold text-emerald-900 mt-2 font-mono group-hover:underline inline-flex items-center gap-1">
-              <span>+92 339 4015589</span>
+              <span>{STORE_PHONE_DISPLAY}</span>
               <span className="text-xs">↗</span>
             </p>
           </div>
@@ -148,7 +153,7 @@ export default function ContactPage() {
 
         {/* Phone Hotline / Direct Call */}
         <a
-          href="tel:+923394015589"
+          href={`tel:${STORE_PHONE_E164}`}
           className="p-5 bg-neutral-50 rounded-2xl border border-neutral-200/80 flex flex-col justify-between gap-3 hover:border-black transition group shadow-xs block"
         >
           <div className="flex items-center justify-between">
@@ -163,7 +168,7 @@ export default function ContactPage() {
             <h3 className="font-bold text-base text-neutral-900">Direct Helpline</h3>
             <p className="text-xs text-neutral-500 mt-0.5">Mon - Sat: 11 AM – 10 PM</p>
             <p className="text-sm font-mono font-bold text-neutral-900 mt-2 group-hover:underline">
-              +92 339 4015589
+              {STORE_PHONE_DISPLAY}
             </p>
           </div>
         </a>

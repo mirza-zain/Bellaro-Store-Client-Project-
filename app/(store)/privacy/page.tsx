@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, Lock, ShieldCheck, Truck } from "lucide-react";
+import { STORE_PHONE_DISPLAY, STORE_PHONE_E164 } from "@/app/lib/store-contact";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -223,8 +224,8 @@ export default function PrivacyPage() {
             <p>Phase 5, 4th Commercial Lane, Zamzama Commercial Area, DHA Phase 5, Karachi.</p>
             <p>
               WhatsApp / Phone:{" "}
-              <a href="tel:+923394015589" className="font-mono font-semibold text-neutral-900 hover:underline">
-                +92 339 4015589
+              <a href={`tel:${STORE_PHONE_E164}`} className="font-mono font-semibold text-neutral-900 hover:underline">
+                {STORE_PHONE_DISPLAY}
               </a>
             </p>
           </div>
