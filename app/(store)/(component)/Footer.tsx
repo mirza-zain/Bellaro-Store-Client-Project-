@@ -23,7 +23,7 @@ export default function Footer() {
 
   if (pathname === "/checkout") {
     return (
-      <footer className="w-full py-6 mt-8 text-center text-xs text-neutral-500 border-t border-neutral-200">
+      <footer className="-mx-2 -mb-2 mt-8 py-6 text-center text-xs text-neutral-500 border-t border-neutral-200">
         <p className="flex items-center justify-center gap-1.5 font-medium text-neutral-700">
           <ShieldCheck className="w-4 h-4 text-emerald-600" />
           <span>256-Bit Encrypted Secure Checkout • Helpline: {STORE_PHONE_DISPLAY}</span>
@@ -33,7 +33,7 @@ export default function Footer() {
     );
   }
   return (
-    <footer className="w-full bg-neutral-900 text-white rounded-3xl mt-16 overflow-hidden">
+    <footer className="-mx-2 -mb-2 mt-16 bg-neutral-900 text-white overflow-hidden">
       {/* Top Value Proposition Bar — skipped on the homepage, which already
           repeats the same three promises in its own service strip. */}
       {pathname !== "/" && (
