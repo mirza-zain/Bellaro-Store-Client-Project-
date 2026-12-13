@@ -27,7 +27,10 @@ import {
   Layers,
 } from "lucide-react";
 import { Product, ProductVariant } from "@/app/db/schema";
-import { DEFAULT_FOOTWEAR_DESCRIPTION } from "@/app/lib/product-defaults";
+import {
+  DEFAULT_FOOTWEAR_DESCRIPTION,
+  isFootwearCategory,
+} from "@/app/lib/product-defaults";
 import {
   addProductAction,
   updateProductAction,
@@ -224,7 +227,7 @@ export default function ProductsManager({ initialProducts }: ProductsManagerProp
   const [isUploading, setIsUploading] = useState(false);
 
   // Derived category & variant calculations
-  const isFootwear = formCategory.trim().toLowerCase() === "footwear";
+  const isFootwear = isFootwearCategory(formCategory);
   const isPerfumes = formCategory.trim().toLowerCase() === "perfumes";
   const hasVariants = formVariants.length > 0;
   const totalVariantStock = formVariants.reduce((sum, v) => sum + (Number(v.stock) || 0), 0);
