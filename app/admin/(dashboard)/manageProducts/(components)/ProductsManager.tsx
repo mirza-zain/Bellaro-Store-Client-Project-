@@ -965,6 +965,7 @@ export default function ProductsManager({ initialProducts }: ProductsManagerProp
                         src={getOptimizedImageUrl(p.image, 150)}
                         alt={p.name}
                         fill
+                        unoptimized
                         sizes="56px"
                         className="object-cover"
                       />
@@ -1136,6 +1137,7 @@ export default function ProductsManager({ initialProducts }: ProductsManagerProp
                               src={getOptimizedImageUrl(p.image, 150)}
                               alt={p.name}
                               fill
+                              unoptimized
                               sizes="48px"
                               className="object-cover"
                             />
