@@ -35,19 +35,3 @@ The easiest way to deploy your Next.js app is to use the [Vercel Platform](https
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
 
-## Order alerts on WhatsApp
-
-Every new order is forwarded to **+92 339 4015589** (`app/lib/notifications/whatsapp.ts`). The store phone number lives in one place: `app/lib/store-contact.ts`.
-
-Choose one provider in `.env.local`:
-
-- **CallMeBot (free, recommended)**
-  1. From the shop phone, send `I allow callmebot to send me messages` on WhatsApp to `+34 644 51 95 23`.
-  2. Save the API key it replies with as `CALLMEBOT_API_KEY`.
-- **Meta WhatsApp Cloud API** — `WHATSAPP_CLOUD_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID` (add `WHATSAPP_TEMPLATE_NAME` / `WHATSAPP_TEMPLATE_LANG` for business-initiated template messages).
-- **UltraMsg** — `ULTRAMSG_INSTANCE_ID`, `ULTRAMSG_TOKEN`.
-- **Twilio** — `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_WHATSAPP_FROM`.
-- **Custom bridge** — `ORDER_WHATSAPP_WEBHOOK_URL` (receives `POST { "to": "...", "message": "..." }`) and optional `ORDER_WHATSAPP_WEBHOOK_TOKEN`.
-
-If no provider is configured the order still succeeds; the customer can forward it with the "Send this order on WhatsApp" link on the confirmation screen.
-

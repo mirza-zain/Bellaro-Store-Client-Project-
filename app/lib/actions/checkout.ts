@@ -5,10 +5,8 @@ import { orders, discountCodes, OrderItem } from "@/app/db/schema";
 import { ensureTablesExist } from "@/app/lib/actions/admin";
 import { uploadToCloudinary } from "@/app/lib/cloudinary";
 import { sendOrderNotificationToAdmin } from "@/app/lib/notifications";
-import { sendOrderToWhatsApp } from "@/app/lib/notifications/whatsapp";
 import { eq, sql } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
-import { after } from "next/server";
 import crypto from "crypto";
 
 export type CreateOrderInput = {
@@ -238,31 +236,6 @@ export async function createOrderAction(input: CreateOrderInput): Promise<Create
         console.error("Error triggering push notification:", pushErr);
       }
     }
-
-    // Forward the full order to the owner's WhatsApp (+92 339 4015589).
-    // Runs after the response is sent so the customer never waits on WhatsApp.
-    after(async () => {
-      await sendOrderToWhatsApp({
-        orderCode: finalOrderCode,
-        customerName: input.customerName,
-        phone: input.phone,
-        email: input.customerEmail?.trim() || undefined,
-        address: input.address,
-        city: input.city,
-        country: input.country?.trim() || "Pakistan",
-        paymentMethod: input.paymentMethod,
-        paymentProof: finalPaymentProof,
-        totalAmount: input.totalAmount,
-        items: input.items.map((item) => ({
-          name: item.name,
-          quantity: item.quantity,
-          price: item.price,
-          variant: item.variant,
-        })),
-        discountCode: input.discountCode || null,
-        discountAmount: input.discountAmount || 0,
-      });
-    });
 
     revalidatePath("/admin");
     revalidatePath("/admin/manageOrders");
