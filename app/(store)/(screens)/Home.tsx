@@ -56,12 +56,6 @@ export default function HomePage() {
                   Shop now
                   <ArrowRight className="w-4 h-4" />
                 </Link>
-                <Link
-                  href="/products?category=Perfumes"
-                  className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-neutral-700 underline underline-offset-4 transition hover:text-black"
-                >
-                  Perfumes
-                </Link>
               </div>
 
               <p className="mt-5 text-[10px] sm:text-[11px] leading-relaxed text-neutral-500">
