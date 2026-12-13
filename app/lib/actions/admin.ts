@@ -9,6 +9,7 @@ import { headers } from "next/headers";
 import { auth } from "@/app/lib/auth";
 import { isCanonicalAdmin } from "@/app/lib/security";
 import { uploadToCloudinary, uploadFileAction } from "@/app/lib/cloudinary";
+import { resolveProductDescription } from "@/app/lib/product-defaults";
 
 let tablesEnsured = false;
 
@@ -457,8 +458,11 @@ export async function addProductAction(formData: FormData) {
     await ensureTablesExist();
 
     const name = formData.get("name") as string;
-    const description = (formData.get("description") as string) || "No description provided.";
     const category = formData.get("category") as string;
+    const description = resolveProductDescription(
+      formData.get("description") as string,
+      category
+    );
     const subCategory = (formData.get("subCategory") as string) || "General";
     let price = formData.get("price") as string;
     let stock = formData.get("stock") as string;
@@ -659,8 +663,11 @@ export async function updateProductAction(productId: number, formData: FormData)
     await ensureTablesExist();
 
     const name = formData.get("name") as string;
-    const description = (formData.get("description") as string) || "No description provided.";
     const category = formData.get("category") as string;
+    const description = resolveProductDescription(
+      formData.get("description") as string,
+      category
+    );
     const subCategory = (formData.get("subCategory") as string) || "General";
     let price = formData.get("price") as string;
     let stock = formData.get("stock") as string;

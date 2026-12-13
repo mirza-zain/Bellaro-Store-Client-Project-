@@ -16,6 +16,7 @@ import {
   Plus,
   RotateCw,
   Search,
+  Sparkles,
   Trash2,
   Upload,
   X,
@@ -26,6 +27,7 @@ import {
   Layers,
 } from "lucide-react";
 import { Product, ProductVariant } from "@/app/db/schema";
+import { DEFAULT_FOOTWEAR_DESCRIPTION } from "@/app/lib/product-defaults";
 import {
   addProductAction,
   updateProductAction,
@@ -1424,6 +1426,23 @@ export default function ProductsManager({ initialProducts }: ProductsManagerProp
                   }
                   className="w-full px-3.5 py-2 text-sm bg-neutral-50 border border-neutral-200 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-black/10 focus:border-black"
                 />
+                {isFootwear && (
+                  <div className="mt-1.5 flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setFormDescription(DEFAULT_FOOTWEAR_DESCRIPTION)}
+                      className="inline-flex items-center gap-1 rounded-lg border border-neutral-200 bg-white px-2 py-1 text-[11px] font-semibold text-neutral-700 transition hover:border-neutral-900 hover:text-neutral-950"
+                    >
+                      <Sparkles className="h-3 w-3" />
+                      {formDescription.trim()
+                        ? "Replace with default description"
+                        : "Use default description"}
+                    </button>
+                    <span className="text-[11px] text-neutral-400">
+                      Shoes only · edit it afterwards if you want
+                    </span>
+                  </div>
+                )}
               </div>
 
               {/* 3. Category & 4. Sub-Category (Optional) */}

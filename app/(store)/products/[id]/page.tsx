@@ -8,6 +8,7 @@ import { getProductById } from "@/app/lib/actions/store";
 import ProductPurchaseActions from "./(components)/ProductPurchaseActions";
 import ProductImageGallery from "./(components)/ProductImageGallery";
 import { PRODUCT_IMAGE_FALLBACK } from "@/app/lib/utils/image";
+import { resolveProductDescription } from "@/app/lib/product-defaults";
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -157,23 +158,27 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const siteUrl = process.env.NEXT_PUBLIC_APP_URL || "https://www.bellaro.pk";
   const productUrl = `${siteUrl}/products/${product.id}`;
+  const description = resolveProductDescription(
+    product.description,
+    product.category
+  );
 
   return {
     title: product.name,
-    description: product.description.slice(0, 160),
+    description: description.slice(0, 160),
     alternates: {
       canonical: productUrl,
     },
     openGraph: {
       title: `${product.name} | Bellaro`,
-      description: product.description.slice(0, 160),
+      description: description.slice(0, 160),
       url: productUrl,
       images: product.image ? [{ url: product.image, alt: product.name }] : [],
     },
     twitter: {
       card: "summary_large_image",
       title: `${product.name} | Bellaro`,
-      description: product.description.slice(0, 160),
+      description: description.slice(0, 160),
       images: product.image ? [product.image] : [],
     },
   };
@@ -193,6 +198,11 @@ export default async function ProductDetailPage({ params }: Props) {
   if (!product) {
     notFound();
   }
+
+  const description = resolveProductDescription(
+    product.description,
+    product.category
+  );
 
   const hasVariants = Array.isArray((product as any).variants) && (product as any).variants.length > 0;
   const inStock = hasVariants
@@ -225,7 +235,7 @@ export default async function ProductDetailPage({ params }: Props) {
     "@type": "Product",
     name: product.name,
     image: product.image ? [product.image] : [`${siteUrl}${PRODUCT_IMAGE_FALLBACK}`],
-    description: product.description,
+    description: description,
     sku: `BEL-${product.id}`,
     category: product.category,
     brand: {
@@ -324,8 +334,8 @@ export default async function ProductDetailPage({ params }: Props) {
           {/* Description */}
           <div className="border-t border-b border-neutral-200 py-4">
             <h3 className="text-sm font-semibold text-neutral-900 mb-1">About the product</h3>
-            <p className="text-sm text-neutral-600 leading-relaxed">
-              {product.description}
+            <p className="text-sm text-neutral-600 leading-relaxed whitespace-pre-line">
+              {description}
             </p>
           </div>
 
