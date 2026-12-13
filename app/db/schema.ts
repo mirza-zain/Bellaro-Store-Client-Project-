@@ -87,9 +87,9 @@ export const shippingRules = pgTable("shipping_rules", {
   id: serial("id").primaryKey(),
   city: text("city").notNull(), // 'DEFAULT' or specific city like 'Karachi', 'Lahore'
   charge: numeric("charge").notNull(), // Delivery fee in PKR
-  freeShippingThreshold: numeric("free_shipping_threshold").default("8000"), // PKR threshold
+  freeShippingThreshold: numeric("free_shipping_threshold").default("0"), // legacy, unused
   isDefault: boolean("is_default").default(false).notNull(),
-  isActive: boolean("is_active").default(true).notNull(),
+  isActive: boolean("is_active").default(false).notNull(),
   createdAt: timestamp("created_at").defaultNow(),
 });
 

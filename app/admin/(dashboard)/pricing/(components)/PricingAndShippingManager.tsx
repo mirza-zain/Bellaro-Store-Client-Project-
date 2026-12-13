@@ -4,7 +4,6 @@ import React, { useState, useEffect, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import {
   AlertCircle,
-  Check,
   CheckCircle2,
   DollarSign,
   Edit,
@@ -62,15 +61,13 @@ export default function PricingAndShippingManager({
     id: 0,
     city: "DEFAULT",
     charge: "350",
-    freeShippingThreshold: "8000",
+    freeShippingThreshold: "0",
     isDefault: true,
     isActive: false,
     createdAt: null,
   };
 
   const [defaultCharge, setDefaultCharge] = useState(defaultRule.charge);
-  const [freeThreshold, setFreeThreshold] = useState(defaultRule.freeShippingThreshold || "8000");
-  const [isFreeShippingActive, setIsFreeShippingActive] = useState(defaultRule.isActive);
 
   const [isPending, startTransition] = useTransition();
   const [toastMessage, setToastMessage] = useState<{ text: string; type: "success" | "error" } | null>(null);
@@ -84,8 +81,6 @@ export default function PricingAndShippingManager({
     );
     if (def) {
       setDefaultCharge(def.charge);
-      setFreeThreshold(def.freeShippingThreshold || "8000");
-      setIsFreeShippingActive(def.isActive);
     }
   }, [initialCodes, initialShippingRules]);
 
@@ -94,21 +89,18 @@ export default function PricingAndShippingManager({
     setTimeout(() => setToastMessage(null), 3500);
   };
 
-  // Save Default Shipping & Free Shipping Threshold
+  // Save the default fallback delivery charge
   const handleSaveDefaultSettings = (e: React.FormEvent) => {
     e.preventDefault();
     const chargeNum = Number(defaultCharge) || 0;
-    const thresholdNum = Number(freeThreshold) || 0;
 
     startTransition(async () => {
       const res = await saveDefaultShippingAction({
         charge: chargeNum,
-        freeShippingThreshold: thresholdNum,
-        isActive: isFreeShippingActive,
       });
 
       if (res.success) {
-        showToast("Default delivery rate and free shipping threshold updated!");
+        showToast("Default delivery rate updated!");
         router.refresh();
       } else {
         showToast(res.error || "Failed to save shipping settings.", "error");
@@ -131,7 +123,6 @@ export default function PricingAndShippingManager({
       const res = await addOrUpdateCityShippingRuleAction({
         city: rawCity,
         charge: chargeNum,
-        freeShippingThreshold: Number(freeThreshold) || 8000,
       });
 
       if (res.success) {
@@ -239,7 +230,7 @@ export default function PricingAndShippingManager({
             Pricing, Discounts & Shipping Rules
           </h1>
           <p className="text-sm text-neutral-500 mt-1">
-            Configure free shipping thresholds, default & city delivery rates, and checkout promo codes.
+            Configure default and city delivery rates, plus checkout promo codes.
           </p>
         </div>
 
@@ -274,24 +265,7 @@ export default function PricingAndShippingManager({
       {activeTab === "shipping" && (
         <div className="space-y-8 animate-fade-in">
           {/* Quick Metrics */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="p-5 bg-white rounded-2xl border border-neutral-200 shadow-xs flex items-center gap-4">
-              <div className="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-                <Truck className="w-6 h-6" />
-              </div>
-              <div>
-                <p className="text-xs font-semibold text-neutral-400 uppercase tracking-wider">
-                  Free Shipping Rule
-                </p>
-                <p className="text-2xl font-bold text-neutral-900 mt-0.5">
-                  {isFreeShippingActive ? `PKR ${Number(freeThreshold).toLocaleString()}` : "Disabled"}
-                </p>
-                <span className="text-[11px] text-emerald-600 font-medium">
-                  {isFreeShippingActive ? "Orders over threshold are FREE" : "Free shipping currently OFF"}
-                </span>
-              </div>
-            </div>
-
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="p-5 bg-white rounded-2xl border border-neutral-200 shadow-xs flex items-center gap-4">
               <div className="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
                 <MapPin className="w-6 h-6" />
@@ -331,46 +305,14 @@ export default function PricingAndShippingManager({
                   Global Shipping & Delivery Defaults
                 </h2>
                 <p className="text-xs text-neutral-500 mt-0.5">
-                  Set the free shipping threshold and the default delivery fee applied when no custom city charge is found.
+                  Set the default delivery fee applied when no custom city charge is found.
                 </p>
               </div>
             </div>
 
             <form onSubmit={handleSaveDefaultSettings} className="space-y-6">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {/* 1. Free Shipping Threshold */}
-                <div className="p-5 bg-neutral-50 rounded-2xl border border-neutral-200 space-y-3">
-                  <div className="flex items-center justify-between">
-                    <label className="text-xs font-bold uppercase tracking-wider text-neutral-800">
-                      Free Shipping Threshold (PKR)
-                    </label>
-                    <label className="flex items-center gap-2 cursor-pointer text-xs font-semibold text-neutral-700">
-                      <input
-                        type="checkbox"
-                        checked={isFreeShippingActive}
-                        onChange={(e) => setIsFreeShippingActive(e.target.checked)}
-                        className="w-4 h-4 rounded text-black focus:ring-black accent-black"
-                      />
-                      <span>Enable Free Shipping</span>
-                    </label>
-                  </div>
-
-                  <input
-                    type="number"
-                    min="0"
-                    required
-                    value={freeThreshold}
-                    onChange={(e) => setFreeThreshold(e.target.value)}
-                    placeholder="8000"
-                    disabled={!isFreeShippingActive}
-                    className="w-full px-4 py-2.5 bg-white border border-neutral-200 rounded-xl text-sm font-bold text-neutral-900 focus:outline-hidden focus:border-black disabled:bg-neutral-100 disabled:text-neutral-400"
-                  />
-                  <p className="text-[11px] text-neutral-500">
-                    Customers whose cart subtotal is equal to or greater than this amount will automatically qualify for <strong>FREE Shipping (PKR 0)</strong> at checkout and in the cart progress meter.
-                  </p>
-                </div>
-
-                {/* 2. Default Fallback Delivery Fee */}
+              <div className="grid grid-cols-1 gap-6">
+                {/* Default Fallback Delivery Fee */}
                 <div className="p-5 bg-neutral-50 rounded-2xl border border-neutral-200 space-y-3">
                   <div className="flex items-center justify-between">
                     <label className="text-xs font-bold uppercase tracking-wider text-neutral-800">
@@ -438,7 +380,6 @@ export default function PricingAndShippingManager({
                   <tr>
                     <th className="py-3 px-5">Destination / City</th>
                     <th className="py-3 px-5">Delivery Fee (PKR)</th>
-                    <th className="py-3 px-5">Free Shipping Eligibility</th>
                     <th className="py-3 px-5">Rule Type</th>
                     <th className="py-3 px-5 text-right">Actions</th>
                   </tr>
@@ -455,17 +396,6 @@ export default function PricingAndShippingManager({
 
                         <td className="py-3.5 px-5 font-bold text-neutral-900">
                           PKR {Number(r.charge).toLocaleString()}
-                        </td>
-
-                        <td className="py-3.5 px-5 text-xs text-neutral-600">
-                          {isFreeShippingActive ? (
-                            <span className="inline-flex items-center gap-1 text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md font-medium border border-emerald-200">
-                              <Check className="w-3 h-3" />
-                              <span>Free on orders &ge; PKR {Number(freeThreshold).toLocaleString()}</span>
-                            </span>
-                          ) : (
-                            <span className="text-neutral-400">Standard charge</span>
-                          )}
                         </td>
 
                         <td className="py-3.5 px-5">
@@ -546,16 +476,6 @@ export default function PricingAndShippingManager({
               <div>
                 <p className="text-xs font-semibold text-neutral-500 uppercase">Live Discount Codes</p>
                 <p className="text-2xl font-bold text-neutral-900 mt-0.5">{codes.length} Active</p>
-              </div>
-            </div>
-
-            <div className="p-5 bg-white rounded-2xl border border-neutral-200 shadow-xs flex items-center gap-4">
-              <div className="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-                <Check className="w-6 h-6" />
-              </div>
-              <div>
-                <p className="text-xs font-semibold text-neutral-500 uppercase">Free Shipping Rule</p>
-                <p className="text-2xl font-bold text-neutral-900 mt-0.5">PKR {Number(freeThreshold).toLocaleString()}</p>
               </div>
             </div>
 

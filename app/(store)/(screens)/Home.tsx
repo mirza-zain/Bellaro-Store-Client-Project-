@@ -65,8 +65,7 @@ export default function HomePage() {
               </div>
 
               <p className="mt-5 text-[10px] sm:text-[11px] leading-relaxed text-neutral-500">
-                Free delivery over PKR 8,000 · COD in Karachi · 24-hour size
-                exchange
+                COD in Karachi · Nationwide delivery · 24-hour size exchange
               </p>
             </div>
           </div>

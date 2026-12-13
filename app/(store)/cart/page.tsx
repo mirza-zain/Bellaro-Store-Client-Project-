@@ -3,7 +3,7 @@
 import React from "react";
 import SafeImage from "@/app/(store)/(component)/SafeImage";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Minus, Plus, ShoppingBag, Trash2, Truck } from "lucide-react";
+import { ArrowLeft, ArrowRight, Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
 import { useCart } from "@/app/context/CartContext";
 import { getOptimizedImageUrl } from "@/app/lib/utils/image";
 
@@ -13,9 +13,6 @@ export default function CartPage() {
     isLoaded,
     subtotal,
     shippingFee,
-    isFreeShippingActive,
-    freeShippingThreshold,
-    progressToFreeShipping,
     updateQuantity,
     removeItem,
   } = useCart();
@@ -67,26 +64,6 @@ export default function CartPage() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 mt-10">
           {/* Items List */}
           <div className="lg:col-span-2 space-y-6">
-            {/* Free Shipping Bar (Only visible when Free Shipping is active) */}
-            {isFreeShippingActive && (
-              <div className="p-4 bg-neutral-50 rounded-2xl border border-neutral-200">
-                <div className="flex items-center gap-2 text-sm font-semibold text-neutral-900 mb-2">
-                  <Truck className="w-4 h-4" />
-                  <span>
-                    {subtotal >= freeShippingThreshold
-                      ? "🎉 You have qualified for FREE Shipping!"
-                      : `Add PKR ${(freeShippingThreshold - subtotal).toLocaleString()} more for FREE shipping!`}
-                  </span>
-                </div>
-                <div className="w-full bg-neutral-200 h-2 rounded-full overflow-hidden">
-                  <div
-                    className="bg-black h-full rounded-full transition-all duration-500"
-                    style={{ width: `${progressToFreeShipping}%` }}
-                  />
-                </div>
-              </div>
-            )}
-
             <div className="divide-y divide-neutral-200 border-t border-b border-neutral-200">
               {items.map((item) => (
                 <div key={item.id} className="py-6 flex gap-4 sm:gap-6 items-center">
@@ -175,7 +152,7 @@ export default function CartPage() {
               </div>
               <div className="flex justify-between text-neutral-600">
                 <span>Estimated Delivery</span>
-                <span>{isFreeShippingActive && shippingFee === 0 ? "FREE" : `PKR ${shippingFee.toLocaleString()}`}</span>
+                <span>PKR {shippingFee.toLocaleString()}</span>
               </div>
               <p className="text-[11px] text-neutral-400 leading-relaxed">
                 Exact delivery fee is confirmed at checkout based on your city.

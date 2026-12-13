@@ -147,19 +147,18 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const defaultRule = shippingRules.find(
     (r) => r.isDefault || r.city.trim().toUpperCase() === "DEFAULT"
   );
-  const freeThreshold = defaultRule ? Number(defaultRule.freeShippingThreshold) || 8000 : 8000;
   const defaultFee = defaultRule ? Number(defaultRule.charge) || 350 : 350;
-  const isFreeActive = Boolean(defaultRule?.isActive);
+
+  // Bellaro charges delivery on every order — there is no free-shipping tier.
+  const isFreeActive = false;
+  const freeThreshold = 0;
 
   const shippingFee = useMemo(
-    () => (items.length === 0 ? 0 : (isFreeActive && subtotal >= freeThreshold) ? 0 : defaultFee),
-    [items.length, subtotal, isFreeActive, freeThreshold, defaultFee]
+    () => (items.length === 0 ? 0 : defaultFee),
+    [items.length, defaultFee]
   );
 
-  const progressToFreeShipping = useMemo(
-    () => (isFreeActive ? Math.min((subtotal / freeThreshold) * 100, 100) : 0),
-    [subtotal, freeThreshold, isFreeActive]
-  );
+  const progressToFreeShipping = 0;
 
   return (
     <CartContext.Provider

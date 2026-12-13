@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Bellaro | Handcrafted Loafers, Moccasins, Slides & Signature Perfumes",
     description:
-      "Explore Bellaro PK's handcrafted leather loafers, driving moccasins, designer slides, and luxury perfumes. Free express delivery over PKR 8,000 nationwide.",
+      "Explore Bellaro PK's handcrafted leather loafers, driving moccasins, designer slides, and luxury perfumes. Delivery across Pakistan, with Cash on Delivery in Karachi.",
     url: "/",
     siteName: "Bellaro",
   },

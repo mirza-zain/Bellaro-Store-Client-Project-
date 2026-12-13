@@ -1289,20 +1289,14 @@ export default function CheckoutPage() {
               <div className="flex justify-between items-start text-neutral-600">
                 <div>
                   <span className="font-medium text-neutral-800">Shipping</span>
-                  {shippingCalculation.isFree ? (
-                    <span className="text-[11px] text-emerald-600 font-medium block">
-                      Free shipping qualified (&ge; PKR {shippingCalculation.freeThreshold.toLocaleString()})
-                    </span>
-                  ) : (
-                    <span className="text-[11px] text-neutral-400 block">
-                      {shippingCalculation.rateType === "city"
-                        ? `${shippingCalculation.matchedCity} express rate`
-                        : "Standard delivery rate"}
-                    </span>
-                  )}
+                  <span className="text-[11px] text-neutral-400 block">
+                    {shippingCalculation.rateType === "city"
+                      ? `${shippingCalculation.matchedCity} express rate`
+                      : "Standard delivery rate"}
+                  </span>
                 </div>
-                <span className={`font-semibold ${shippingCalculation.isFree ? "text-emerald-600" : "text-neutral-900"}`}>
-                  {shippingCalculation.isFree ? "FREE" : `PKR ${shippingFee.toLocaleString()}`}
+                <span className="font-semibold text-neutral-900">
+                  PKR {shippingFee.toLocaleString()}
                 </span>
               </div>
 

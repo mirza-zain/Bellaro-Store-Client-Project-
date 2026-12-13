@@ -44,8 +44,8 @@ export default function Footer() {
               <Truck className="w-5 h-5 text-white" />
             </div>
             <div>
-              <h4 className="font-semibold text-sm">Free Express Shipping</h4>
-              <p className="text-xs text-neutral-400 mt-0.5">On all orders over PKR 8,000</p>
+              <h4 className="font-semibold text-sm">Nationwide Delivery</h4>
+              <p className="text-xs text-neutral-400 mt-0.5">Shipped across Pakistan</p>
             </div>
           </div>
 

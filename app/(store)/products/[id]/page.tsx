@@ -345,7 +345,7 @@ export default async function ProductDetailPage({ params }: Props) {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-6 border-t border-neutral-100 text-xs text-neutral-600">
             <div className="flex items-center gap-2">
               <Truck className="w-4 h-4 text-black shrink-0" />
-              <span>Free delivery over PKR 8,000</span>
+              <span>Delivery across Pakistan</span>
             </div>
             <div className="flex items-center gap-2">
               <RotateCcw className="w-4 h-4 text-black shrink-0" />

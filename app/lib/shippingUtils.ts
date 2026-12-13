@@ -26,29 +26,19 @@ export function computeShippingFee(
     id: 0,
     city: "DEFAULT",
     charge: "350",
-    freeShippingThreshold: "8000",
+    freeShippingThreshold: "0",
     isDefault: true,
     isActive: false,
     createdAt: null,
   };
 
   const defaultFee = Number(defaultRule.charge) || 350;
-  const freeThreshold = Number(defaultRule.freeShippingThreshold) || 8000;
-  const isFreeActive = Boolean(defaultRule.isActive);
 
-  // Check if order qualifies for Free Shipping threshold
-  if (isFreeActive && subtotal >= freeThreshold) {
-    return {
-      fee: 0,
-      isFree: true,
-      isFreeShippingActive: true,
-      freeThreshold,
-      remainingForFree: 0,
-      rateType: "free",
-    };
-  }
-
-  const remainingForFree = isFreeActive ? Math.max(0, freeThreshold - subtotal) : 0;
+  // Bellaro does not offer free delivery. A delivery fee is always charged,
+  // either the city-specific rate or the default fallback rate.
+  const freeThreshold = 0;
+  const isFreeActive = false;
+  const remainingForFree = 0;
 
   // If a city is provided, look for a matching city-specific rate (case-insensitive)
   if (city && city.trim()) {

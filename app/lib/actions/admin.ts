@@ -129,9 +129,9 @@ export async function ensureTablesExist() {
         id SERIAL PRIMARY KEY,
         city TEXT NOT NULL,
         charge NUMERIC NOT NULL,
-        free_shipping_threshold NUMERIC DEFAULT '8000',
+        free_shipping_threshold NUMERIC DEFAULT '0',
         is_default BOOLEAN NOT NULL DEFAULT false,
-        is_active BOOLEAN NOT NULL DEFAULT true,
+        is_active BOOLEAN NOT NULL DEFAULT false,
         created_at TIMESTAMP DEFAULT NOW()
       );
     `);
@@ -139,7 +139,7 @@ export async function ensureTablesExist() {
     // Ensure default rule exists
     await db.execute(sql`
       INSERT INTO shipping_rules (city, charge, free_shipping_threshold, is_default, is_active)
-      SELECT 'DEFAULT', '250', '8000', true, true
+      SELECT 'DEFAULT', '250', '0', true, false
       WHERE NOT EXISTS (
         SELECT 1 FROM shipping_rules WHERE is_default = true OR UPPER(city) = 'DEFAULT'
       );
@@ -148,7 +148,7 @@ export async function ensureTablesExist() {
     // Seed default Karachi rate if not present
     await db.execute(sql`
       INSERT INTO shipping_rules (city, charge, free_shipping_threshold, is_default, is_active)
-      SELECT 'Karachi', '150', '8000', false, true
+      SELECT 'Karachi', '150', '0', false, false
       WHERE NOT EXISTS (
         SELECT 1 FROM shipping_rules WHERE UPPER(city) = 'KARACHI'
       );

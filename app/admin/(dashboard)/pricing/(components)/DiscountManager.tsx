@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { Check, Percent, Plus, Tag, Trash2, X, Zap } from "lucide-react";
+import { Percent, Plus, Tag, Trash2, X, Zap } from "lucide-react";
 import { DiscountCode } from "@/app/db/schema";
 import {
   createDiscountCodeAction,
@@ -95,7 +95,7 @@ export default function DiscountManager({ initialCodes }: Props) {
       )}
 
       {/* Metric Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         <div className="p-5 bg-white rounded-2xl border border-neutral-200 shadow-xs flex items-center gap-4">
           <div className="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
             <Percent className="w-6 h-6" />
@@ -103,16 +103,6 @@ export default function DiscountManager({ initialCodes }: Props) {
           <div>
             <p className="text-xs font-semibold text-neutral-500 uppercase">Live Discount Codes</p>
             <p className="text-2xl font-bold text-neutral-900 mt-0.5">{codes.length} Active</p>
-          </div>
-        </div>
-
-        <div className="p-5 bg-white rounded-2xl border border-neutral-200 shadow-xs flex items-center gap-4">
-          <div className="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-            <Check className="w-6 h-6" />
-          </div>
-          <div>
-            <p className="text-xs font-semibold text-neutral-500 uppercase">Free Shipping Rule</p>
-            <p className="text-2xl font-bold text-neutral-900 mt-0.5">PKR 8,000</p>
           </div>
         </div>
 

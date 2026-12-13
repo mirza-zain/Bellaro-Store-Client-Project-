@@ -25,20 +25,20 @@ export async function getShippingRulesAction(): Promise<ShippingRule[]> {
 }
 
 /**
- * Updates or creates the DEFAULT shipping rule (fallback fee and free shipping threshold).
+ * Updates or creates the DEFAULT shipping rule (fallback delivery fee).
+ * Bellaro does not offer free delivery, so the legacy free-shipping columns are
+ * stored as disabled.
  */
 export async function saveDefaultShippingAction(input: {
   charge: number;
-  freeShippingThreshold: number;
-  isActive?: boolean;
 }): Promise<{ success: boolean; error?: string }> {
   try {
     await verifyAdminSession();
     await ensureTablesExist();
 
     const chargeStr = Math.max(0, input.charge).toString();
-    const thresholdStr = Math.max(0, input.freeShippingThreshold).toString();
-    const isActive = input.isActive ?? true;
+    const thresholdStr = "0";
+    const isActive = false;
 
     const existingDefault = await db
       .select()
@@ -84,7 +84,6 @@ export async function saveDefaultShippingAction(input: {
 export async function addOrUpdateCityShippingRuleAction(input: {
   city: string;
   charge: number;
-  freeShippingThreshold?: number;
 }): Promise<{ success: boolean; error?: string }> {
   try {
     await verifyAdminSession();
@@ -97,21 +96,11 @@ export async function addOrUpdateCityShippingRuleAction(input: {
 
     const isDefaultName = rawCity.toUpperCase() === "DEFAULT";
     const chargeStr = Math.max(0, input.charge).toString();
-    const thresholdStr = (input.freeShippingThreshold || 8000).toString();
+    const thresholdStr = "0";
 
     if (isDefaultName) {
-      const currentDefault = await db
-        .select({ isActive: shippingRules.isActive })
-        .from(shippingRules)
-        .where(sql`${shippingRules.isDefault} = true OR UPPER(${shippingRules.city}) = 'DEFAULT'`)
-        .limit(1);
-
-      const isCurrentActive = currentDefault[0]?.isActive ?? false;
-
       return await saveDefaultShippingAction({
         charge: input.charge,
-        freeShippingThreshold: input.freeShippingThreshold || 8000,
-        isActive: isCurrentActive,
       });
     }
 
@@ -128,7 +117,7 @@ export async function addOrUpdateCityShippingRuleAction(input: {
         .set({
           charge: chargeStr,
           freeShippingThreshold: thresholdStr,
-          isActive: true,
+          isActive: false,
         })
         .where(eq(shippingRules.id, existing[0].id));
     } else {
@@ -137,7 +126,7 @@ export async function addOrUpdateCityShippingRuleAction(input: {
         charge: chargeStr,
         freeShippingThreshold: thresholdStr,
         isDefault: false,
-        isActive: true,
+        isActive: false,
       });
     }
 
