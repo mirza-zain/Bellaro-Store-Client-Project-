@@ -33,7 +33,9 @@ export default function Footer() {
   }
   return (
     <footer className="w-full bg-neutral-900 text-white rounded-3xl mt-16 overflow-hidden">
-      {/* Top Value Proposition Bar */}
+      {/* Top Value Proposition Bar — skipped on the homepage, which already
+          repeats the same three promises in its own service strip. */}
+      {pathname !== "/" && (
       <div className="border-b border-neutral-800 py-8 px-6 md:px-12">
         <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-6 text-center sm:text-left">
           <div className="flex items-center justify-center sm:justify-start gap-4">
@@ -67,6 +69,7 @@ export default function Footer() {
           </div>
         </div>
       </div>
+      )}
 
       {/* Main Footer Links */}
       <div className="max-w-7xl mx-auto px-6 md:px-12 py-12 md:py-16">

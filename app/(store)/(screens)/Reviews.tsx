@@ -1,5 +1,5 @@
 import React from "react";
-import { Star, CheckCircle2, MapPin, ShieldCheck } from "lucide-react";
+import { Star, CheckCircle2, MapPin } from "lucide-react";
 
 interface ReviewItem {
   id: number;
@@ -76,98 +76,81 @@ const FOOTWEAR_REVIEWS: ReviewItem[] = [
 
 export default function Reviews() {
   return (
-    <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
-      {/* Header with verified badge summary */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-10">
-        <div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-neutral-100 rounded-full text-[10px] sm:text-xs font-bold tracking-wider text-neutral-700 uppercase mb-2 border border-neutral-200/80">
-            <ShieldCheck className="w-3.5 h-3.5 text-black" />
-            <span>Verified Footwear Impressions</span>
-          </div>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-neutral-900">
-            Tested on Real Feet Across Pakistan
-          </h2>
-          <p className="text-xs sm:text-sm text-neutral-500 mt-1 max-w-xl leading-relaxed">
-            Authentic feedback from verified customers wearing Bellaro handcrafted loafers, driving moccasins, and designer slides.
-          </p>
-        </div>
+    <section className="w-full max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-xl text-center">
+        <p className="eyebrow justify-center">Customer stories</p>
+        <h2 className="mt-1.5 text-2xl sm:text-4xl font-extrabold tracking-[-0.03em] text-neutral-950">
+          Loved on real feet
+        </h2>
+        <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-neutral-500">
+          Verified feedback from customers wearing Bellaro across Pakistan.
+        </p>
 
-        {/* Rating summary counter */}
-        <div className="flex items-center gap-3 bg-neutral-50 border border-neutral-200/80 rounded-2xl px-4 py-3 shrink-0">
-          <div className="flex items-center gap-1 text-amber-500">
+        <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-white px-3.5 py-1.5">
+          <span className="flex items-center gap-0.5">
             {Array.from({ length: 5 }).map((_, i) => (
-              <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
+              <Star key={i} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
             ))}
-          </div>
-          <div className="border-l border-neutral-200 pl-3">
-            <p className="text-xs font-bold text-neutral-900 leading-tight">4.9 / 5.0 Rating</p>
-            <p className="text-[10px] text-neutral-500">Based on 1,200+ footwear orders</p>
-          </div>
+          </span>
+          <span className="text-[10px] font-bold text-neutral-900">4.9 / 5</span>
+          <span className="text-[10px] text-neutral-500">· 1,200+ orders</span>
         </div>
       </div>
 
-      {/* 4-Card Grid of Realistic Customer Reviews */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-        {FOOTWEAR_REVIEWS.map((review) => (
-          <div
+      <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        {FOOTWEAR_REVIEWS.slice(0, 3).map((review) => (
+          <article
             key={review.id}
-            className="flex flex-col justify-between p-5 sm:p-6 bg-white rounded-2xl border border-neutral-200/90 hover:border-black transition-all duration-200 shadow-xs hover:shadow-md"
+            className="flex flex-col justify-between rounded-2xl border border-neutral-200/80 bg-white p-5 sm:p-6 transition hover:border-neutral-400"
           >
             <div>
-              {/* Stars, Verified Buyer Badge & Date */}
-              <div className="flex items-center justify-between gap-2 mb-3">
-                <div className="flex items-center gap-0.5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="flex items-center gap-0.5">
                   {Array.from({ length: review.rating }).map((_, i) => (
                     <Star
                       key={i}
                       className="w-3.5 h-3.5 fill-amber-400 text-amber-400"
                     />
                   ))}
-                </div>
-
-                <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200/60">
+                </span>
+                <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200/60 bg-emerald-50 px-2 py-0.5 text-[9px] font-semibold text-emerald-700">
                   <CheckCircle2 className="w-3 h-3 text-emerald-600" />
-                  <span>Verified</span>
+                  Verified
                 </span>
               </div>
 
-              {/* Review Title */}
-              <h3 className="text-xs sm:text-sm font-bold text-neutral-900 leading-snug mb-2">
+              <h3 className="mt-3 text-sm font-bold leading-snug text-neutral-900">
                 &ldquo;{review.title}&rdquo;
               </h3>
-
-              {/* Review Comment Quote */}
-              <p className="text-xs text-neutral-600 leading-relaxed line-clamp-6">
+              <p className="mt-2 line-clamp-5 text-xs sm:text-[13px] leading-relaxed text-neutral-600">
                 {review.quote}
               </p>
             </div>
 
-            {/* Author, Location & Shoe Details */}
-            <div className="mt-6 pt-4 border-t border-neutral-100 space-y-2">
-              <div className="flex items-center justify-between text-xs">
+            <div>
+              <div className="mt-5 flex items-end justify-between gap-2 border-t border-neutral-100 pt-3.5">
                 <div>
-                  <h4 className="font-bold text-neutral-900 leading-tight">
+                  <p className="text-xs font-bold leading-tight text-neutral-900">
                     {review.author}
-                  </h4>
-                  <p className="text-[10px] text-neutral-400 flex items-center gap-0.5 mt-0.5">
-                    <MapPin className="w-3 h-3 text-neutral-400" />
-                    <span>{review.city}</span>
+                  </p>
+                  <p className="mt-0.5 flex items-center gap-0.5 text-[10px] text-neutral-400">
+                    <MapPin className="w-3 h-3" />
+                    {review.city}
                   </p>
                 </div>
                 <span className="text-[10px] text-neutral-400">{review.date}</span>
               </div>
 
-              {/* Shoe Model & Fit Pill */}
-              <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                <span className="text-[10px] font-semibold bg-neutral-100 text-neutral-800 px-2 py-0.5 rounded-md truncate max-w-full">
+              <div className="mt-3 flex flex-wrap items-center gap-1.5">
+                <span className="max-w-full truncate rounded-md bg-neutral-100 px-2 py-0.5 text-[9px] font-semibold text-neutral-800">
                   {review.product}
                 </span>
-                <span className="text-[10px] font-medium text-neutral-500 bg-neutral-50 border border-neutral-200/70 px-1.5 py-0.5 rounded-md">
-                  {review.shoeSize} • {review.fit}
+                <span className="rounded-md border border-neutral-200/70 bg-neutral-50 px-1.5 py-0.5 text-[9px] font-medium text-neutral-500">
+                  {review.shoeSize} · {review.fit}
                 </span>
               </div>
             </div>
-          </div>
+          </article>
         ))}
       </div>
     </section>

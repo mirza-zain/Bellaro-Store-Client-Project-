@@ -71,7 +71,7 @@ export default async function Products({ limit, category }: Prop) {
 
   return (
     <div className="w-full">
-      <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-6 mt-6">
+      <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-6">
         {finalProducts.map((item, index) => {
           const rawImage =
             item.image &&
@@ -90,79 +90,63 @@ export default async function Products({ limit, category }: Prop) {
               ? itemVariants.some((v) => Number(v.stock) > 0)
               : Number(item.stock) > 0;
 
+          const sizeNumbers = itemVariants
+            .map((v) => parseInt(String(v.label).replace(/\D/g, ""), 10))
+            .filter((n) => !isNaN(n));
+          const hasKids = sizeNumbers.some((n) => n >= 28 && n <= 38);
+          const hasAdults = sizeNumbers.some((n) => n >= 39 && n <= 48);
+          const audienceLabel =
+            item.category?.toLowerCase() === "footwear" &&
+            itemVariants.length > 0
+              ? hasKids && hasAdults
+                ? "Adults & Kids"
+                : hasKids
+                ? "Kids"
+                : hasAdults
+                ? "Adults"
+                : ""
+              : "";
+
           return (
             <Link
               href={`/products/${item.id}`}
               key={item.id}
-              className="group flex flex-col gap-2 sm:gap-3"
+              className="group flex flex-col"
             >
-              <div className="relative w-full aspect-[4/5] overflow-hidden rounded-xl sm:rounded-2xl bg-neutral-100 border border-neutral-200/60 shadow-xs">
+              <div className="relative w-full aspect-[4/5] overflow-hidden rounded-2xl bg-[#f4f0e8] border border-neutral-200/70">
                 <SafeImage
                   src={getOptimizedImageUrl(rawImage, 900)}
                   alt={item.name}
                   fill
                   priority={index < 4}
                   sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                  className="object-cover object-center group-hover:scale-105 transition-transform duration-300"
+                  className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.04]"
                 />
                 {!itemInStock && (
-                  <div className="absolute top-2 left-2 sm:top-3 sm:left-3 bg-neutral-900/90 text-white text-[10px] sm:text-[11px] font-bold px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md sm:rounded-lg backdrop-blur-xs">
-                    Out of Stock
+                  <div className="absolute left-2.5 top-2.5 rounded-full border border-neutral-200 bg-white/90 px-2.5 py-1 text-[9px] font-bold uppercase tracking-wider text-neutral-700 backdrop-blur sm:left-3 sm:top-3">
+                    Out of stock
                   </div>
                 )}
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden translate-y-2 justify-center pb-3 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 sm:flex">
+                  <span className="rounded-full bg-white/95 px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-wider text-neutral-900 shadow-sm backdrop-blur">
+                    View product
+                  </span>
+                </div>
               </div>
-            <div>
-              <h3 className="text-xs sm:text-base font-semibold text-neutral-900 group-hover:text-neutral-600 transition truncate">
-                {item.name}
-              </h3>
-              <div className="flex items-center gap-1.5 text-[10px] sm:text-xs text-neutral-400 uppercase mt-0.5 truncate">
-                <span>{item.category}</span>
-                <span>•</span>
-                <span>{item.subCategory}</span>
-                {item.category?.toLowerCase() === "footwear" && (item as any).variants && (item as any).variants.length > 0 && (
-                  (() => {
-                    const rawVariants: any[] = (item as any).variants || [];
-                    const hasKids = rawVariants.some((v) => {
-                      const num = parseInt(String(v.label).replace(/\D/g, ""), 10);
-                      return !isNaN(num) && num >= 28 && num <= 38;
-                    });
-                    const hasAdults = rawVariants.some((v) => {
-                      const num = parseInt(String(v.label).replace(/\D/g, ""), 10);
-                      return !isNaN(num) && num >= 39 && num <= 48;
-                    });
-                    if (hasKids && hasAdults) {
-                      return (
-                        <>
-                          <span>•</span>
-                          <span className="text-neutral-700 font-bold normal-case">Adult &amp; Kids</span>
-                        </>
-                      );
-                    }
-                    if (hasKids) {
-                      return (
-                        <>
-                          <span>•</span>
-                          <span className="text-amber-800 font-bold normal-case">🧒 Kids</span>
-                        </>
-                      );
-                    }
-                    if (hasAdults) {
-                      return (
-                        <>
-                          <span>•</span>
-                          <span className="text-neutral-700 font-bold normal-case">👞 Adults</span>
-                        </>
-                      );
-                    }
-                    return null;
-                  })()
-                )}
+
+              <div className="mt-2.5 sm:mt-3">
+                <h3 className="line-clamp-2 text-[13px] sm:text-[15px] font-semibold leading-snug text-neutral-900 transition group-hover:text-neutral-600">
+                  {item.name}
+                </h3>
+                <p className="mt-1 text-[10px] sm:text-[11px] uppercase tracking-wide text-neutral-400">
+                  {item.subCategory}
+                  {audienceLabel ? ` · ${audienceLabel}` : ""}
+                </p>
+                <p className="mt-1.5 text-sm sm:text-[15px] font-bold text-neutral-950">
+                  PKR {Number(item.price).toLocaleString()}
+                </p>
               </div>
-              <p className="text-xs sm:text-sm md:text-base font-bold text-neutral-900 mt-1">
-                PKR {Number(item.price).toLocaleString()}
-              </p>
-            </div>
-          </Link>
+            </Link>
           );
         })}
       </div>

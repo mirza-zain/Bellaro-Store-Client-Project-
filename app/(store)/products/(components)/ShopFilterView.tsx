@@ -755,9 +755,9 @@ export default function ShopFilterView({
             </div>
           ) : (
             <div
-              className={`grid grid-cols-1 sm:grid-cols-2 ${
-                isSidebarOpen ? "lg:grid-cols-3" : "md:grid-cols-3 lg:grid-cols-4"
-              } gap-6`}
+              className={`grid grid-cols-2 ${
+                isSidebarOpen ? "sm:grid-cols-2 lg:grid-cols-3" : "sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
+              } gap-3.5 sm:gap-5`}
             >
               {paginatedProducts.map((item, index) => {
                 const itemVariants = Array.isArray(item.variants) ? item.variants : [];
@@ -781,7 +781,7 @@ export default function ShopFilterView({
                         alt={item.name}
                         fill
                         priority={index < 4}
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                        sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw"
                         className="object-cover object-center group-hover:scale-105 transition-transform duration-300"
                       />
 
@@ -802,10 +802,10 @@ export default function ShopFilterView({
 
                     {/* Details */}
                     <div>
-                      <h3 className="text-base font-semibold text-neutral-900 group-hover:text-neutral-600 transition truncate">
+                      <h3 className="text-[13px] sm:text-base font-semibold text-neutral-900 group-hover:text-neutral-600 transition truncate">
                         {item.name}
                       </h3>
-                      <div className="flex items-center gap-1.5 text-xs text-neutral-400 uppercase mt-0.5">
+                      <div className="flex items-center gap-1.5 text-[10px] sm:text-xs text-neutral-400 uppercase mt-0.5">
                         <span>{item.category}</span>
                         {item.subCategory && (
                           <>
@@ -815,7 +815,7 @@ export default function ShopFilterView({
                         )}
                       </div>
                       <div className="flex items-center justify-between mt-1.5">
-                        <p className="font-bold text-neutral-900 text-base">
+                        <p className="font-bold text-neutral-900 text-sm sm:text-base">
                           PKR {Number(item.price).toLocaleString()}
                         </p>
                         {item.category?.toLowerCase() === "footwear" && item.variants && item.variants.length > 0 ? (
